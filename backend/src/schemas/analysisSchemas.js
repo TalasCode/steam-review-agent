@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const providerSchema = z.enum(["lmstudio", "mock"]);
+export const providerSchema = z.enum(["ollama", "mock"]);
 export const reviewLimitSchema = z.coerce.number().int().min(1).max(10000).default(200);
 
 export const analysisRequestSchema = z.object({

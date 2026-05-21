@@ -6,7 +6,7 @@ import SteamAppInput from "./components/SteamAppInput.jsx";
 
 export default function App() {
   const [appId, setAppId] = useState("730");
-  const [provider, setProvider] = useState("lmstudio");
+  const [provider, setProvider] = useState("mock");
   const [reviewLimit, setReviewLimit] = useState("500");
   const [question, setQuestion] = useState("What are the top positive and negative aspects?");
   const [result, setResult] = useState(null);

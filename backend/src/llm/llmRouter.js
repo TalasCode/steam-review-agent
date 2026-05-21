@@ -1,5 +1,5 @@
 import { runMockJson } from "./mockClient.js";
-import { generateLmStudioJson } from "./lmStudioClient.js";
+import { generateOllamaJson } from "./ollamaClient.js";
 
 function buildAgentPrompt({ agentName, goal, question, draft, reviewSnippets }) {
   return `
@@ -41,9 +41,9 @@ export async function runStructuredAgent({
   draft,
   reviewSnippets = []
 }) {
-  if (provider !== "lmstudio") {
+  if (provider !== "ollama") {
     const data = await runMockJson({ draft, goal, question });
-    return { data, generatedBy: "mock" };
+    return { data, generatedBy: "mock", fallbackReason: null };
   }
 
   try {
@@ -54,11 +54,12 @@ export async function runStructuredAgent({
       draft,
       reviewSnippets
     });
-    const response = await generateLmStudioJson(prompt);
+    const response = await generateOllamaJson(prompt);
 
     return {
       data: mergeDraftWithResponse(draft, response),
-      generatedBy: "lmstudio"
+      generatedBy: "ollama",
+      fallbackReason: null
     };
   } catch (error) {
     const data = await runMockJson({ draft, goal, question });
@@ -67,7 +68,8 @@ export async function runStructuredAgent({
         ...data,
         fallbackReason: error.message
       },
-      generatedBy: "mock"
+      generatedBy: "mock",
+      fallbackReason: error.message
     };
   }
 }

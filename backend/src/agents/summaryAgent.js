@@ -48,6 +48,7 @@ export async function runSummaryAgent({ provider, question, state, reviewCount }
       findings: result.data.findings ?? draft.findings,
       confidence: result.data.confidence ?? draft.confidence
     },
-    generatedBy: result.generatedBy
+    generatedBy: result.generatedBy,
+    fallbackReason: result.fallbackReason
   };
 }

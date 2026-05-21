@@ -27,6 +27,7 @@ export async function runProductAgent({ reviews, provider, question, issues }) {
       findings: result.data.findings ?? draft.findings,
       confidence: result.data.confidence ?? draft.confidence
     },
-    generatedBy: result.generatedBy
+    generatedBy: result.generatedBy,
+    fallbackReason: result.fallbackReason
   };
 }

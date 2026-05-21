@@ -7,9 +7,9 @@ The project is deliberately interview-friendly:
 - No paid APIs
 - No OpenAI API
 - No Claude API
-- LM Studio only for local LLM inference
+- Ollama only for local LLM inference
 - Steam Reviews API integration
-- Mock analysis mode for deterministic local analysis without LM Studio
+- Mock analysis mode for deterministic local analysis without Ollama
 
 ## What It Does
 
@@ -37,7 +37,7 @@ If Steam has no reviews for the app, the app returns a clean `no reviews found` 
 
 - Backend: Node.js + Express
 - Frontend: React + Vite
-- Local LLM: LM Studio
+- Local LLM: Ollama
 - Validation: Zod
 - Database: none for MVP
 
@@ -57,7 +57,7 @@ Express Backend
 External services:
 
 - Steam Reviews API: `https://store.steampowered.com/appreviews/{appId}`
-- LM Studio local server: `http://localhost:1234/v1`
+- Ollama: `http://localhost:11434/api/generate`
 
 ## Agent Workflow
 
@@ -114,7 +114,7 @@ steam-review-agent-lab/
       services/
         steamService.js
       llm/
-        lmStudioClient.js
+        ollamaClient.js
         mockClient.js
         llmRouter.js
       planner/
@@ -164,7 +164,7 @@ Request body:
 {
   "appId": "730",
   "question": "What are the top positive and negative aspects?",
-  "provider": "lmstudio",
+  "provider": "ollama",
   "reviewLimit": 1000,
   "reviews": ["optional manual reviews"]
 }
@@ -196,13 +196,13 @@ Response shape:
   "recommendedActions": [],
   "communityMessage": "",
   "agentReports": [],
-  "generatedBy": "lmstudio"
+  "generatedBy": "ollama"
 }
 ```
 
 ## Mock Mode
 
-Mock mode works immediately without LM Studio. It still uses real Steam reviews, but the analysis itself is deterministic and keyword-based instead of LLM-generated.
+Mock mode works immediately without Ollama. It still uses real Steam reviews, but the analysis itself is deterministic and keyword-based instead of LLM-generated.
 
 Positive cues:
 
@@ -244,40 +244,37 @@ Issue categories:
 - `balance`
 - `community`
 
-## LM Studio Setup
+## Ollama Setup
 
-LM Studio provides an OpenAI-compatible local server. Official docs:
+1. Install Ollama.
+2. Start the Ollama service.
+3. Pull a local model:
 
-- Local server overview: https://lmstudio.ai/docs/developer/core/server
-- OpenAI compatibility endpoints: https://lmstudio.ai/docs/developer/openai-compat/
+```bash
+ollama pull llama3.1
+```
 
-1. Install LM Studio.
-2. Download and load a chat-capable local model in LM Studio.
-3. Open the Developer tab and start the local server.
-
-By default LM Studio serves locally on:
+4. Keep Ollama available at:
 
 ```text
-http://localhost:1234
+http://localhost:11434
 ```
 
-This project calls the OpenAI-compatible endpoint:
+The backend calls:
 
 ```text
-POST http://localhost:1234/v1/chat/completions
+POST http://localhost:11434/api/generate
 ```
 
-Environment variables:
+It uses:
 
-```env
-PORT=4000
-LM_STUDIO_BASE_URL=http://localhost:1234/v1
-LM_STUDIO_MODEL=local-model
-```
+- `OLLAMA_MODEL` from `.env`
+- default model `llama3.1`
+- `stream: false`
+- JSON-only prompts
+- safe JSON parsing with automatic fallback to mock analysis
 
-Set `LM_STUDIO_MODEL` to the model identifier you have loaded in LM Studio.
-
-If LM Studio is unavailable or returns invalid JSON, the app still works by keeping the same Steam reviews and switching only the analysis layer to mock mode.
+If Ollama is unavailable or returns invalid JSON, the app still works by keeping the same Steam reviews and switching only the analysis layer to mock mode.
 
 ## Running The App
 

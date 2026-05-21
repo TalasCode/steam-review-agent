@@ -31,7 +31,7 @@ export default function SteamAppInput({
           <span>Provider</span>
           <select value={provider} onChange={(event) => onProviderChange(event.target.value)}>
             <option value="mock">mock</option>
-            <option value="lmstudio">lmstudio</option>
+            <option value="ollama">ollama</option>
           </select>
         </label>
 

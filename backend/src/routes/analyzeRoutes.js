@@ -78,7 +78,8 @@ router.post("/", async (request, response) => {
     communityMessage: ""
   };
   const agentReports = [];
-  let generatedBy = provider === "lmstudio" ? "lmstudio" : "mock";
+  const fallbackReasons = [];
+  let generatedBy = provider === "ollama" ? "ollama" : "mock";
 
   if (plan.includes("sentiment_overview")) {
     const result = await runSentimentAgent({ reviews, provider, question });
@@ -86,6 +87,9 @@ router.post("/", async (request, response) => {
     agentReports.push(result.report);
     if (result.generatedBy === "mock") {
       generatedBy = "mock";
+    }
+    if (result.fallbackReason) {
+      fallbackReasons.push(result.fallbackReason);
     }
   }
 
@@ -97,6 +101,9 @@ router.post("/", async (request, response) => {
     if (result.generatedBy === "mock") {
       generatedBy = "mock";
     }
+    if (result.fallbackReason) {
+      fallbackReasons.push(result.fallbackReason);
+    }
   }
 
   if (plan.includes("pain_point_detection")) {
@@ -105,6 +112,9 @@ router.post("/", async (request, response) => {
     agentReports.push(result.report);
     if (result.generatedBy === "mock") {
       generatedBy = "mock";
+    }
+    if (result.fallbackReason) {
+      fallbackReasons.push(result.fallbackReason);
     }
   }
 
@@ -120,6 +130,9 @@ router.post("/", async (request, response) => {
     if (result.generatedBy === "mock") {
       generatedBy = "mock";
     }
+    if (result.fallbackReason) {
+      fallbackReasons.push(result.fallbackReason);
+    }
   }
 
   if (plan.includes("product_prioritization")) {
@@ -133,6 +146,9 @@ router.post("/", async (request, response) => {
     agentReports.push(result.report);
     if (result.generatedBy === "mock") {
       generatedBy = "mock";
+    }
+    if (result.fallbackReason) {
+      fallbackReasons.push(result.fallbackReason);
     }
   }
 
@@ -148,6 +164,9 @@ router.post("/", async (request, response) => {
     agentReports.push(result.report);
     if (result.generatedBy === "mock") {
       generatedBy = "mock";
+    }
+    if (result.fallbackReason) {
+      fallbackReasons.push(result.fallbackReason);
     }
   }
 
@@ -176,6 +195,14 @@ router.post("/", async (request, response) => {
   if (summaryResult.generatedBy === "mock") {
     generatedBy = "mock";
   }
+  if (summaryResult.fallbackReason) {
+    fallbackReasons.push(summaryResult.fallbackReason);
+  }
+
+  const llmWarning =
+    provider === "ollama" && fallbackReasons.length > 0
+      ? `Ollama fallback: ${fallbackReasons[0]}`
+      : null;
 
   return response.json({
     game: {
@@ -196,7 +223,8 @@ router.post("/", async (request, response) => {
     communityMessage: state.communityMessage,
     agentReports,
     generatedBy,
-    warning: reviewSource.warning ?? null
+    warning: reviewSource.warning ?? llmWarning,
+    llmWarning
   });
 });
 
