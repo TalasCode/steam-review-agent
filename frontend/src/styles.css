@@ -1,0 +1,374 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #10212e;
+  background:
+    radial-gradient(circle at top left, rgba(255, 191, 105, 0.34), transparent 34%),
+    radial-gradient(circle at right center, rgba(57, 140, 255, 0.24), transparent 32%),
+    linear-gradient(180deg, #fff8ee 0%, #f4f8fb 46%, #ebf1f5 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.content-wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.background-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(18px);
+  opacity: 0.65;
+}
+
+.orb-one {
+  top: 3rem;
+  left: -4rem;
+  width: 16rem;
+  height: 16rem;
+  background: rgba(255, 155, 80, 0.22);
+}
+
+.orb-two {
+  right: -4rem;
+  top: 10rem;
+  width: 20rem;
+  height: 20rem;
+  background: rgba(36, 114, 255, 0.16);
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(16, 33, 46, 0.09);
+  box-shadow: 0 20px 60px rgba(20, 44, 69, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 1.4rem;
+}
+
+.hero-panel {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  color: #9a5c20;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 10ch;
+  margin-bottom: 0.8rem;
+  font-size: clamp(2.4rem, 6vw, 4.7rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+h2 {
+  margin-bottom: 0.35rem;
+  font-size: 1.2rem;
+}
+
+.hero-text {
+  max-width: 62ch;
+  color: #445869;
+}
+
+.control-grid,
+.action-row,
+.chip-row,
+.status-row,
+.report-grid,
+.sentiment-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.control-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field span {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(16, 33, 46, 0.14);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.9rem 1rem;
+  color: #10212e;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.status-row,
+.chip-row {
+  grid-template-columns: repeat(auto-fit, minmax(180px, max-content));
+}
+
+.pill,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+
+.pill {
+  background: rgba(16, 33, 46, 0.06);
+  color: #314354;
+}
+
+.chip {
+  border: 1px solid rgba(16, 33, 46, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(16, 33, 46, 0.18);
+}
+
+.static-chip {
+  cursor: default;
+}
+
+.action-row {
+  grid-template-columns: repeat(auto-fit, minmax(180px, max-content));
+  margin-top: 1rem;
+}
+
+.primary-button,
+.secondary-button {
+  border: none;
+  border-radius: 16px;
+  padding: 0.95rem 1.15rem;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    opacity 160ms ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #ff8c4d 0%, #ffb45d 100%);
+  color: white;
+  font-weight: 700;
+}
+
+.secondary-button {
+  background: #142c45;
+  color: white;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.chip:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.section-heading p,
+.goal-tag,
+.empty-state,
+.warning-text {
+  color: #5c6f80;
+}
+
+.dashboard {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.answer-card,
+.result-card {
+  animation: rise-in 360ms ease;
+}
+
+.answer-text {
+  white-space: pre-wrap;
+  color: #223645;
+}
+
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.sentiment-grid {
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.sentiment-tile {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: rgba(16, 33, 46, 0.05);
+}
+
+.sentiment-tile strong {
+  font-size: 1.4rem;
+}
+
+.list {
+  padding-left: 1.1rem;
+  margin-bottom: 0;
+}
+
+.list li + li {
+  margin-top: 0.55rem;
+}
+
+.report-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.mini-card {
+  border: 1px solid rgba(16, 33, 46, 0.08);
+  background: rgba(244, 248, 251, 0.9);
+  border-radius: 18px;
+  padding: 1rem;
+}
+
+.mini-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.confidence {
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.confidence.high {
+  background: rgba(34, 197, 94, 0.16);
+  color: #11733f;
+}
+
+.confidence.medium {
+  background: rgba(245, 158, 11, 0.16);
+  color: #9b5d00;
+}
+
+.confidence.low {
+  background: rgba(107, 114, 128, 0.14);
+  color: #495463;
+}
+
+.error-banner {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: rgba(220, 38, 38, 0.08);
+  color: #9b1c1c;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .content-wrap {
+    width: min(100% - 1rem, 1180px);
+    padding-top: 1rem;
+  }
+
+  .panel {
+    border-radius: 20px;
+    padding: 1.1rem;
+  }
+
+  h1 {
+    max-width: none;
+    font-size: 2.5rem;
+  }
+
+  .status-row,
+  .chip-row,
+  .action-row {
+    grid-template-columns: 1fr;
+  }
+}
